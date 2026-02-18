@@ -15,7 +15,7 @@ products_df = None
 orders_df = None
 faq_content = ""
 
-# --- NEW: A lock to prevent race conditions when writing to files ---
+# --- Lock to prevent race conditions when writing to files ---
 # This is important for server to handle multiple requests concurrently.
 csv_lock = threading.Lock()
 
@@ -52,7 +52,7 @@ def get_faq_content():
     """Returns the loaded FAQ content as a string."""
     return faq_content
 
-# --- NEW: Function to update the orders DataFrame and save to CSV ---
+# --- Function to update the orders DataFrame and save to CSV ---
 def update_orders_dataframe(updated_df: pd.DataFrame):
     """
     Updates the global orders_df and persists the changes to orders.csv.
