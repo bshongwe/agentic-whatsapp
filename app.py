@@ -33,7 +33,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# --- In-Memory Storage (No changes here) ---
+# --- In-Memory Storage---
 user_sessions = {}
 conversation_history = {}
 MAX_HISTORY_LENGTH = 10
@@ -42,7 +42,7 @@ MAX_HISTORY_LENGTH = 10
 initialize_services()
 load_data()
 
-# --- Main Message Processing Logic (Updated for new state) ---
+# --- Main Message Processing Logic ---
 def process_whatsapp_message(body):
     try:
         value = body["entry"][0]["changes"][0]["value"]
@@ -67,7 +67,7 @@ def process_whatsapp_message(body):
                 reply_message = handle_order_confirmation(message_body, session, whatsapp_id, user_sessions)
                 # Session state is updated inside the handler now
             
-            # ### NEW ### Handle the new state for collecting address
+            # Handles state for collecting address
             elif state == 'awaiting_shipping_address':
                 reply_message = handle_shipping_address(message_body, session['data'], whatsapp_id)
                 # The session is now complete, so we clear it
